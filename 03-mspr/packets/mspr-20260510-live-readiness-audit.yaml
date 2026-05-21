@@ -1,0 +1,27 @@
+id: mspr-20260510-live-readiness-audit
+created_at: 2026-05-10
+status: open
+severity: high
+trigger: missing_validation
+scope_paths:
+  - bot/src/scripts/live-test-preflight.ts
+  - bot/src/config/config-schema.ts
+  - docs/06_journal_replay/staging-live-preflight-runbook.md
+  - bot/data/journal.live-preflight.json
+observed:
+  - live_preflight_default_blocked_missing_live_trading
+  - live_preflight_with_live_trading_blocked_on_required_env_set
+  - live_preflight_can_pass_with_placeholder_endpoint_values
+  - worker_safe_boot_true_but_recovery_drill_missing_execution_evidence
+  - node_runtime_mismatch_local_v20_expected_v22
+inferred:
+  - preflight_gate_confirms_config_shape_not_endpoint_reachability
+  - environment_backed_staging_proof_not_established_in_this_workspace
+open_questions:
+  - should_live_preflight_validate_signer_rpc_db_redis_reachability
+  - should_environment_backed_proof_require_non-placeholder_evidence_attestation
+risks:
+  - false_positive_readiness_from_placeholder_env_inputs
+  - live_go_no_go_decision_without_staging_connectivity_evidence
+required_review: true
+review_owner: unassigned
